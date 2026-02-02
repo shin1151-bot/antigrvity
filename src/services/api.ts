@@ -8,7 +8,7 @@
  */
 import { Account, Transaction, Asset } from '../types';
 
-const API_BASE_URL = 'http://localhost:8080';
+const API_BASE_URL = 'http://localhost:3000';
 
 // Mock Data removed as we are now fully integrated with Python Backend
 
