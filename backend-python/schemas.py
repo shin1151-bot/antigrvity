@@ -17,6 +17,11 @@ class TransferDto(BaseModel):
     amount: int   # 송금할 금액
     recipient: str # 받는 사람 (혹은 계좌)
 
+class PointClaimDto(BaseModel):
+    """포인트 획득 요청"""
+    amount: int
+    description: Optional[str] = "포인트 획득"
+
 # --- Response DTOs (응답 데이터) ---
 
 class UserResponse(BaseModel):
@@ -26,9 +31,14 @@ class UserResponse(BaseModel):
     accountNumber: str
     balance: int
     currency: str
+    points: int = 0
     
     class Config:
         from_attributes = True # ORM 객체(SQLAlchemy)를 Pydantic 모델로 변환 허용
+
+class PointResponse(BaseModel):
+    """포인트 응답"""
+    currentPoints: int
 
 class TransactionResponse(BaseModel):
     """거래 내역 응답"""
