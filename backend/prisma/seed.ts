@@ -9,6 +9,8 @@ async function main() {
     await prisma.transaction.deleteMany();
     await prisma.account.deleteMany();
     await prisma.user.deleteMany();
+    await prisma.asset.deleteMany();
+
 
     // 2. 사용자 생성 (User)
     const user = await prisma.user.create({
@@ -88,6 +90,22 @@ async function main() {
     }
 
     console.log(`💸 Created ${transactions.length} transactions`);
+
+    // 5. 자산 생성 (Assets)
+    const assets = [
+        { name: '삼성전자', value: 72000, change: 1200, changePercent: 1.65 },
+        { name: 'KODEX 200', value: 34500, change: -200, changePercent: -0.58 },
+        { name: '비트코인', value: 85000000, change: 1500000, changePercent: 1.76 },
+        { name: '카카오', value: 54000, change: 0, changePercent: 0.0 },
+    ];
+
+    for (const a of assets) {
+        await prisma.asset.create({
+            data: a
+        });
+    }
+    console.log(`📈 Created ${assets.length} assets`);
+
     console.log('✅ Seeding finished.');
 }
 

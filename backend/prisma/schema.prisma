@@ -55,3 +55,12 @@ model Transaction {
   @@index([accountId])
   @@index([transactedAt])
 }
+
+// 4. 자산 (Assets)
+model Asset {
+  id            String    @id @default(uuid())
+  name          String
+  value         Int
+  change        Int
+  changePercent Float     @map("change_percent")
+}

@@ -1,5 +1,6 @@
-import { Controller, Get, Param } from '@nestjs/common';
+import { Controller, Get, Post, Body, Param } from '@nestjs/common';
 import { AccountsService } from './accounts.service';
+import { TransferDto } from './dto/transfer.dto';
 
 @Controller('accounts')
 export class AccountsController {
@@ -13,5 +14,10 @@ export class AccountsController {
     @Get(':id/transactions')
     async getTransactions(@Param('id') id: string) {
         return this.accountsService.getTransactions(id);
+    }
+
+    @Post('transfer')
+    async transfer(@Body() dto: TransferDto) {
+        return this.accountsService.transfer(dto);
     }
 }

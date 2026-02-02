@@ -8,7 +8,7 @@
  */
 import { Account, Transaction, Asset } from '../types';
 
-const API_BASE_URL = 'http://localhost:8080';
+const API_BASE_URL = 'http://localhost:3000';
 
 // Mock Data removed as we are now fully integrated with Python Backend
 
@@ -82,7 +82,7 @@ export const api = {
 
     transfer: async (amount: number, recipient: string): Promise<boolean> => {
         try {
-            const response = await fetch(`${API_BASE_URL}/transfer`, {
+            const response = await fetch(`${API_BASE_URL}/accounts/transfer`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ amount, recipient }),
