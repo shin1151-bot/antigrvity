@@ -16,7 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from datetime import datetime
 from database import engine, get_db, Base, SessionLocal
 import models
-from routers import auth, accounts, transfer, assets
+from routers import auth, accounts, transfer, assets, users
 
 # 1. DB 테이블 생성 (앱 시작 시 자동 실행)
 models.Base.metadata.create_all(bind=engine)
@@ -73,6 +73,7 @@ app.include_router(auth.router)     # 로그인
 app.include_router(accounts.router) # 계좌 조회
 app.include_router(transfer.router) # 이체
 app.include_router(assets.router)   # 자산
+app.include_router(users.router)    # 유저 & 포인트
 
 # 5. 기본 경로 (Health Check)
 @app.get("/")

@@ -17,6 +17,7 @@ class UserDB(Base):
     accountNumber = Column(String, unique=True)       # 계좌번호 (중복 불가)
     balance = Column(Integer)                         # 잔액 (정수형)
     currency = Column(String, default="KRW")          # 통화 (기본값: 원화)
+    points = Column(Integer, default=0)               # 포인트 (기본값: 0)
     
     # 관계 설정: 사용자는 여러 개의 거래내역을 가질 수 있음
     transactions = relationship("TransactionDB", back_populates="owner")

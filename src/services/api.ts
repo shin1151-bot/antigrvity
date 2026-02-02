@@ -120,4 +120,31 @@ export const api = {
             throw error;
         }
     },
+
+    getPoints: async (): Promise<{ currentPoints: number }> => {
+        try {
+            const response = await fetch(`${API_BASE_URL}/user/points`);
+            if (!response.ok) throw new Error('포인트 조회 실패');
+            return await response.json();
+        } catch (error) {
+            console.error('API Error (getPoints):', error);
+            return { currentPoints: 0 };
+        }
+    },
+
+    claimPoints: async (amount: number, description: string = '포인트 획득'): Promise<{ currentPoints: number }> => {
+        try {
+            const response = await fetch(`${API_BASE_URL}/user/points/claim`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ amount, description }),
+            });
+
+            if (!response.ok) throw new Error('포인트 획득 실패');
+            return await response.json();
+        } catch (error) {
+            console.error('API Error (claimPoints):', error);
+            throw error;
+        }
+    },
 };

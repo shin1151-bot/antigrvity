@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, TextInput, TouchableOpacity, Alert, ScrollView 
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS, SPACING, FONT_SIZES } from '../constants/theme';
 import { formatCurrency } from '../utils/formatters';
+import { api } from '../services/api';
 
 interface Contact {
     id: string;
@@ -20,6 +21,7 @@ export const TransferScreen = ({ navigation }: any) => {
     const [selectedContact, setSelectedContact] = useState<Contact | null>(null);
     const [amount, setAmount] = useState('');
     const [memo, setMemo] = useState('');
+    const [isLoading, setIsLoading] = useState(false);
 
     const handleQuickAmount = (value: number) => {
         setAmount(value.toString());
@@ -42,9 +44,18 @@ export const TransferScreen = ({ navigation }: any) => {
                 { text: '취소', style: 'cancel' },
                 {
                     text: '확인',
-                    onPress: () => {
-                        Alert.alert('완료', '송금이 완료되었습니다!');
-                        navigation.goBack();
+                    onPress: async () => {
+                        try {
+                            setIsLoading(true);
+                            await api.transfer(parseInt(amount), selectedContact.name);
+                            Alert.alert('완료', '송금이 완료되었습니다!', [
+                                { text: '확인', onPress: () => navigation.goBack() }
+                            ]);
+                        } catch (error) {
+                            Alert.alert('오류', error instanceof Error ? error.message : '송금 중 오류가 발생했습니다.');
+                        } finally {
+                            setIsLoading(false);
+                        }
                     },
                 },
             ]
@@ -132,8 +143,14 @@ export const TransferScreen = ({ navigation }: any) => {
                 </View>
 
                 {/* 송금 버튼 */}
-                <TouchableOpacity style={styles.transferButton} onPress={handleTransfer}>
-                    <Text style={styles.transferButtonText}>송금하기</Text>
+                <TouchableOpacity
+                    style={[styles.transferButton, isLoading && { opacity: 0.7 }]}
+                    onPress={handleTransfer}
+                    disabled={isLoading}
+                >
+                    <Text style={styles.transferButtonText}>
+                        {isLoading ? '송금 중...' : '송금하기'}
+                    </Text>
                 </TouchableOpacity>
             </ScrollView>
         </SafeAreaView>
